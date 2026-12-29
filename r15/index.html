@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Right in the weedus</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font:17px/1.45 Arial,sans-serif;height:100dvh;display:flex;flex-direction:column;align-items:center}
+video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;display:block}
+.pied{width:100%;max-width:560px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+h1{font-size:18px;line-height:1.25;margin:0}h1 small{display:block;font-weight:400;font-size:15px;color:#c3cad0}
+#dl{background:#fff;color:#0c1014;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 20px;min-height:46px;white-space:nowrap}
+#aide{grid-column:1/-1;margin:0;font-size:15px;color:#d5dade}#aide a{color:#fff}
+:focus-visible{outline:3px solid #8fa0ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<video id="v" src="Olive-Short-20-R15-Right-in-the-weedus-60fps.mp4" poster="poster.jpg" controls playsinline preload="auto"></video>
+<div class="pied"><h1>Right in the weedus<small>Short 20 R15, 60 fps, full quality</small></h1><a id="dl" href="Olive-Short-20-R15-Right-in-the-weedus-60fps.mp4" download="Olive-Short-20-R15-Right-in-the-weedus-60fps.mp4">Save</a>
+<p id="aide" aria-live="polite">Not saving? Open this page in Safari or Chrome, or <a href="Olive-Short-20-R15-Right-in-the-weedus-60fps.mp4" target="_blank" rel="noopener">open the video by itself</a>.</p></div>
+<script>
+{
+const NOM='Olive-Short-20-R15-Right-in-the-weedus-60fps.mp4',b=document.getElementById('dl'),p=document.getElementById('aide');let fic=null,occupe=false;
+const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const partage=()=>{try{return iphone&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.mp4',{type:'video/mp4'})]})}catch{return false}};
+b.addEventListener('click',async e=>{
+  if(!partage())return;                       // Android et ordinateur : téléchargement normal
+  e.preventDefault();
+  if(fic){try{await navigator.share({files:[fic]})}catch(r){if(r.name!=='AbortError')p.firstChild.data='Sharing is blocked here. Open this page in Safari, or '}return}
+  if(occupe)return;
+  occupe=true;document.getElementById('v').pause();
+  try{
+    const r=await fetch(NOM);if(!r.ok)throw Error(r.status);
+    const total=+r.headers.get('content-length')||0,l=r.body.getReader(),m=[];let lu=0;
+    for(;;){const{done,value}=await l.read();if(done)break;m.push(value);lu+=value.length;b.textContent=total?`${Math.min(99,Math.round(lu/total*100))} %`:'Loading'}
+    fic=new File(m,NOM,{type:'video/mp4'});b.textContent='Ready, tap again';p.firstChild.data='Then choose Save Video: it goes to Photos. Or ';
+  }catch{b.textContent='Save';p.firstChild.data='The download failed. Try again, or '}
+  occupe=false;
+});
+}
+</script>
+</body>
+</html>
