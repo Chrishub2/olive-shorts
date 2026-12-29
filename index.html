@@ -38,6 +38,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 .pied a{background:#fff;color:#0c1014;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;min-height:46px;white-space:nowrap}
 .rond{position:absolute;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .rond svg{width:24px}.fermer{top:12px;right:12px}.avant{left:8px;top:42%}.apres{right:8px;top:42%}
+.aide{display:none;grid-column:1/-1;font-size:14px;line-height:1.4;color:#d5dade}.pied .aide a{all:unset;color:#fff;text-decoration:underline;cursor:pointer;padding:6px 0}@media(pointer:coarse){.aide{display:block}}
 @media(min-width:900px){.avant{left:calc(50% - 330px)}.apres{right:calc(50% - 330px)}}
 </style>
 </head>
@@ -53,7 +54,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 <button class="rond avant" id="av" aria-label="Vidéo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rond apres" id="ap" aria-label="Vidéo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="cadre"><video id="v" controls playsinline loop></video></div>
-<div class="pied"><p><span id="t"></span><small id="i"></small></p><a id="dl">Télécharger</a></div>
+<div class="pied"><p><span id="t"></span><small id="i"></small></p><a id="dl">Télécharger</a><div class="aide" id="aide" aria-live="polite"></div></div>
 </div></dialog>
 <script>
 {
@@ -69,8 +70,37 @@ V.forEach((x,i)=>{
 function montre(i){
   c=(i+V.length)%V.length;const x=V[c];
   v.poster=x.img;v.src=x.video;$('t').textContent=`${x.n}. ${x.titre}`;$('i').textContent=`${x.s} s · ${x.date}`;
-  $('dl').href=x.dl;if(x.nom)$('dl').download=x.nom;
+  $('dl').href=x.dl;if(x.nom)$('dl').download=x.nom;raz();
 }
+let fic=null,ctl=null;
+const iphone=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const partage=()=>{try{return iphone()&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.mp4',{type:'video/mp4'})]})}catch{return false}};
+function aide(t){
+  const a=document.createElement('a');a.href=V[c].dl;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir la vidéo seule';
+  $('aide').replaceChildren(t+' ',a);
+}
+function raz(){
+  ctl?.abort();ctl=fic=null;$('dl').textContent=partage()?'Enregistrer':'Télécharger';
+  aide('Rien ne se passe ? Ouvre cette page dans Safari ou Chrome, pas dans une autre application.');
+}
+$('dl').addEventListener('click',async e=>{
+  if(!partage())return;                       // Android et ordinateur : téléchargement normal
+  e.preventDefault();
+  if(fic){                                    // 2e toucher : feuille de partage de l'iPhone
+    try{await navigator.share({files:[fic]})}catch(r){if(r.name!=='AbortError')aide('Le partage est bloqué ici. Ouvre la vidéo seule, puis touche Partager.')}
+    return;
+  }
+  if(ctl)return;                              // déjà en préparation
+  const x=V[c],k=ctl=new AbortController();v.pause();
+  try{
+    const r=await fetch(x.dl,{signal:k.signal});if(!r.ok)throw Error(r.status);
+    const total=+r.headers.get('content-length')||0,l=r.body.getReader(),m=[];let lu=0;
+    for(;;){const{done,value}=await l.read();if(done)break;m.push(value);lu+=value.length;if(ctl===k)$('dl').textContent=total?`${Math.min(99,Math.round(lu/total*100))} %`:'Un instant…'}
+    if(ctl!==k)return;
+    fic=new File(m,x.nom,{type:'video/mp4'});$('dl').textContent='C\'est prêt, touche ici';
+    aide('Choisis ensuite « Enregistrer la vidéo » : elle ira dans Photos.');
+  }catch(r){if(ctl===k){raz();aide('Le téléchargement a échoué. Réessaie, ou :')}}
+});
 const va=k=>{montre(c+k);v.play().catch(()=>{})};
 $('av').onclick=()=>va(-1);$('ap').onclick=()=>va(1);$('x').onclick=()=>d.close();
 d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();$('g').children[c].focus()});
