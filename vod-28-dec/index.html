@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts d'Olive R15, 60 FPS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Grille de Shorts verticaux présentée comme un profil Instagram, trois par rangée. Chaque vignette porte un numéro en haut à droite. On touche une vignette pour voir la vidéo en plein écran et la télécharger.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0c1014,#f5f5f5);--doux:light-dark(#5b6570,#a8b0b8);--trait:light-dark(#dbdfe3,#262a2e);--bouton:light-dark(#eef0f3,#25292e);--bleu:#3b4fe4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:935px;margin:auto}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center;padding:24px 16px 18px}
+header img{width:clamp(84px,18vw,140px);border-radius:50%;display:block;grid-row:span 2}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700;align-self:end}
+header p{margin:0;color:var(--doux);align-self:start}
+header p b{color:var(--ink)}
+.tous{grid-column:1/-1;margin-top:14px;display:block;text-align:center;background:var(--bouton);color:var(--ink);font-weight:600;text-decoration:none;border-radius:10px;padding:11px 16px;min-height:44px}
+.onglet{border-top:1px solid var(--trait);display:flex;justify-content:center;gap:8px;align-items:center;font-weight:600;height:46px}
+.onglet svg{width:22px}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.grille button{position:relative;display:block;padding:0;border:0;background:#222;aspect-ratio:3/4;cursor:pointer;overflow:hidden}
+.grille img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.num{position:absolute;top:6px;right:6px;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:rgba(0,0,0,.78);color:#fff;font:700 15px/28px Arial,sans-serif;text-align:center}
+.duree{position:absolute;left:7px;bottom:6px;color:#fff;font:600 13px/1 Arial,sans-serif;text-shadow:0 0 4px #000,0 0 2px #000}
+.fini{outline:3px solid #8fce4f;outline-offset:-3px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:-3px}
+footer{padding:22px 16px 40px;color:var(--doux);font-size:14px;text-align:center}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+dialog::backdrop{background:#000}
+.scene{position:relative;height:100%;display:flex;flex-direction:column;align-items:center}
+.cadre{position:relative;flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;display:flex;align-items:center}
+video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.pied{width:100%;max-width:620px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.pied p{margin:0;font-weight:600;line-height:1.25}.pied p small{display:block;font-weight:400;color:#b9c0c7;font-size:14px}
+.pied a{background:#fff;color:#0c1014;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;min-height:46px;white-space:nowrap}
+.rond{position:absolute;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
+.rond svg{width:24px}.fermer{top:12px;right:12px}.avant{left:8px;top:42%}.apres{right:8px;top:42%}
+.aide{display:none;grid-column:1/-1;font-size:14px;line-height:1.4;color:#d5dade}.pied .aide a{all:unset;color:#fff;text-decoration:underline;cursor:pointer;padding:6px 0}@media(pointer:coarse){.aide{display:block}}
+@media(min-width:900px){.avant{left:calc(50% - 330px)}.apres{right:calc(50% - 330px)}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="avatar.jpg" alt=""><h1>olivesassafras</h1><p><b>R15, sans carte de fin</b><br><b>60 FPS</b><br>VOD du 28 décembre 2026 : Shorts 23 à 27<br><span id="n"></span> vidéos. Touche une vidéo pour la voir et la télécharger.</p></header>
+<div class="onglet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.500l6 3.500-6 3.500z"/></svg>Reels</div>
+<div class="grille" id="g"></div>
+<footer>Présenté comme une grille Instagram. Lecture et téléchargement en pleine qualité (1080 × 1920).</footer>
+</main>
+<dialog id="d" aria-label="Lecture"><div class="scene">
+<button class="rond fermer" id="x" aria-label="Fermer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button class="rond avant" id="av" aria-label="Vidéo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="rond apres" id="ap" aria-label="Vidéo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="cadre"><video id="v" controls playsinline></video></div>
+<div class="pied"><p><span id="t"></span><small id="i"></small></p><a id="dl">Télécharger</a><div class="aide" id="aide" aria-live="polite"></div></div>
+</div></dialog>
+<script>
+{
+const V=[{"n": 23, "titre": "Everyone out but me", "date": "direct du 28 décembre · 60 FPS", "s": 27, "img": "v23.jpg", "dl": "Olive-Short-23-R15-Everyone-out-but-me-60fps.mp4", "nom": "Olive-Short-23-R15-Everyone-out-but-me-60fps.mp4", "video": "Olive-Short-23-R15-Everyone-out-but-me-60fps.mp4"}, {"n": 24, "titre": "If I die, I'm gonna laugh", "date": "direct du 28 décembre · 60 FPS", "s": 27, "img": "v24.jpg", "dl": "Olive-Short-24-R15-If-I-die-I-m-gonna-laugh-60fps.mp4", "nom": "Olive-Short-24-R15-If-I-die-I-m-gonna-laugh-60fps.mp4", "video": "Olive-Short-24-R15-If-I-die-I-m-gonna-laugh-60fps.mp4"}, {"n": 25, "titre": "Too cold? Shoot me", "date": "direct du 28 décembre · 60 FPS", "s": 27, "img": "v25.jpg", "dl": "Olive-Short-25-R15-Too-cold-Shoot-me-60fps.mp4", "nom": "Olive-Short-25-R15-Too-cold-Shoot-me-60fps.mp4", "video": "Olive-Short-25-R15-Too-cold-Shoot-me-60fps.mp4"}, {"n": 26, "titre": "Loot shaming", "date": "direct du 28 décembre · 60 FPS", "s": 28, "img": "v26.jpg", "dl": "Olive-Short-26-R15-Loot-shaming-60fps.mp4", "nom": "Olive-Short-26-R15-Loot-shaming-60fps.mp4", "video": "Olive-Short-26-R15-Loot-shaming-60fps.mp4"}, {"n": 27, "titre": "A gift for my killer", "date": "direct du 28 décembre · 60 FPS", "s": 24, "img": "v27.jpg", "dl": "Olive-Short-27-R15-A-gift-for-my-killer-60fps.mp4", "nom": "Olive-Short-27-R15-A-gift-for-my-killer-60fps.mp4", "video": "Olive-Short-27-R15-A-gift-for-my-killer-60fps.mp4"}];
+const $=i=>document.getElementById(i),d=$('d'),v=$('v');let c=0;
+$('n').textContent=V.length;
+V.forEach((x,i)=>{
+  const b=document.createElement('button'),im=document.createElement('img'),n=document.createElement('span'),t=document.createElement('span');
+  b.setAttribute('aria-label',`Vidéo ${x.n} : ${x.titre}`);im.src=x.img;im.alt='';if(i>8)im.loading='lazy';
+  n.className='num';n.textContent=x.n;t.className='duree';t.textContent=`0:${String(x.s).padStart(2,'0')}`;
+  b.append(im,n,t);b.onclick=()=>{montre(i);d.showModal();v.play().catch(()=>{})};$('g').append(b);
+});
+function montre(i){
+  c=(i+V.length)%V.length;const x=V[c];
+  v.poster=x.img;v.src=x.video;$('t').textContent=`${x.n}. ${x.titre}`;$('i').textContent=`${x.s} s · ${x.date}`;
+  $('dl').href=x.dl;if(x.nom)$('dl').download=x.nom;raz();
+}
+let fic=null,ctl=null;
+const iphone=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const partage=()=>{try{return iphone()&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.mp4',{type:'video/mp4'})]})}catch{return false}};
+function aide(t){
+  const a=document.createElement('a');a.href=V[c].dl;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir la vidéo seule';
+  $('aide').replaceChildren(t+' ',a);
+}
+function raz(){
+  ctl?.abort();ctl=fic=null;$('dl').textContent=partage()?'Enregistrer':'Télécharger';
+  aide('Rien ne se passe ? Ouvre cette page dans Safari ou Chrome, pas dans une autre application.');
+}
+$('dl').addEventListener('click',async e=>{
+  if(!partage())return;                       // Android et ordinateur : téléchargement normal
+  e.preventDefault();
+  if(fic){                                    // 2e toucher : feuille de partage de l'iPhone
+    try{await navigator.share({files:[fic]})}catch(r){if(r.name!=='AbortError')aide('Le partage est bloqué ici. Ouvre la vidéo seule, puis touche Partager.')}
+    return;
+  }
+  if(ctl)return;                              // déjà en préparation
+  const x=V[c],k=ctl=new AbortController();v.pause();
+  try{
+    const r=await fetch(x.dl,{signal:k.signal});if(!r.ok)throw Error(r.status);
+    const total=+r.headers.get('content-length')||0,l=r.body.getReader(),m=[];let lu=0;
+    for(;;){const{done,value}=await l.read();if(done)break;m.push(value);lu+=value.length;if(ctl===k)$('dl').textContent=total?`${Math.min(99,Math.round(lu/total*100))} %`:'Un instant…'}
+    if(ctl!==k)return;
+    fic=new File(m,x.nom,{type:'video/mp4'});$('dl').textContent='C\'est prêt, touche ici';
+    aide('Choisis ensuite « Enregistrer la vidéo » : elle ira dans Photos.');
+  }catch(r){if(ctl===k){raz();aide('Le téléchargement a échoué. Réessaie, ou :')}}
+});
+const va=k=>{montre(c+k);v.play().catch(()=>{})};
+$('av').onclick=()=>va(-1);$('ap').onclick=()=>va(1);$('x').onclick=()=>d.close();
+d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();$('g').children[c].focus()});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();va(-1)}if(e.key==='ArrowRight'){e.preventDefault();va(1)}});
+let x0=null;d.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{if(x0===null)return;const k=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(k)>70)va(k<0?1:-1)});
+}
+</script>
+</body>
+</html>
